@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+  <!-- 1. Metadatos: codificación, vista móvil, título y descripción -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutorial: organiza tus tareas con TaskHub</title>
+  <meta name="description" content="Tutorial paso a paso de TaskHub: cómo crear tareas, usar categorías, agregar notas, activar notificaciones y configurar tu perfil.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+
+  <!-- 2. Antes de pintar: marca que JS está activo y aplica el tema guardado (evita parpadeos) -->
+  <script>
+    document.documentElement.classList.replace('no-js', 'js');
+    let tema = null;
+    try { tema = localStorage.getItem('tema'); } catch (e) { /* almacenamiento bloqueado */ }
+    // Sin preferencia guardada, se respeta la del sistema operativo
+    if (!tema) tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = tema;
+  </script>
+
+  <!-- 3. Estilos y comportamiento en archivos externos (separación de responsabilidades) -->
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="enlace-salto" href="#contenido">Saltar al contenido</a>
+
+  <header class="encabezado" data-menu="cerrado">
+    <div class="encabezado__barra">
+      <a class="marca" href="#inicio">
+        <img src="img/logo.svg" alt="" width="36" height="36">
+        <span>Task<strong>Hub</strong></span>
+      </a>
+      <button class="boton boton--suave menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+        <span aria-hidden="true">☰</span>
+        <span class="solo-lectores">Abrir menú</span>
+      </button>
+      <button class="boton boton--suave tema-toggle" type="button" aria-pressed="false">
+        <span aria-hidden="true">◐</span>
+        <span class="solo-lectores">Activar modo oscuro</span>
+      </button>
+      <nav class="navegacion" id="menu-principal" aria-label="Principal">
+        <ul class="navegacion__lista">
+          <li><a href="#temario">Contenido</a></li>
+          <li><a href="#temas">Temas</a></li>
+          <li><a href="#comparativa">Secciones</a></li>
+          <li><a href="#boletin">Novedades</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="heroe" id="inicio" aria-labelledby="titulo-principal">
+      <div class="contenedor heroe__grid">
+        <div class="heroe__texto">
+          <p class="etiqueta">Tutorial gratuito · 5 temas</p>
+          <h1 id="titulo-principal">Organiza tus tareas con TaskHub</h1>
+          <p>TaskHub es una aplicación para anotar lo que tienes pendiente, ordenarlo por categorías y no olvidar nada. En este tutorial aprenderás a usarla en cinco pasos cortos.</p>
+          <div class="heroe__botones">
+            <a class="boton boton--primario" href="#temario">Empezar el tutorial</a>
+            <a class="boton boton--suave" href="#comparativa">Ver las secciones</a>
+          </div>
+        </div>
+        <figure class="heroe__imagen">
+          <img src="img/hero.svg" alt="Panel de TaskHub con una lista de cuatro tareas; las dos primeras tienen la casilla marcada" width="640" height="400">
+        </figure>
+      </div>
+    </section>
+
+    <section class="seccion contenedor" id="temario" aria-labelledby="titulo-temario">
+      <h2 id="titulo-temario">Contenido del tutorial</h2>
+      <ol class="temario">
+        <li><a href="#tema-tareas">Crear una tarea</a></li>
+        <li><a href="#tema-categorias">Usar categorías</a></li>
+        <li><a href="#tema-notas">Agregar notas</a></li>
+        <li><a href="#tema-notificaciones">Activar notificaciones</a></li>
+        <li><a href="#tema-perfil">Configurar tu perfil</a></li>
+      </ol>
+    </section>
+
+    <div class="contenedor diseno">
+      <section id="temas" aria-labelledby="titulo-temas">
+        <h2 id="titulo-temas">Temas</h2>
+        <div class="temas__grid">
+
+          <article class="tema" id="tema-tareas">
+            <h3>1. Crear una tarea</h3>
+            <figure>
+              <img src="img/crear-tarea.svg" alt="Formulario con un campo de título, un campo de fecha y el botón Guardar" width="640" height="400" loading="lazy">
+              <figcaption>El formulario de nueva tarea tiene solo lo necesario.</figcaption>
+            </figure>
+            <ul class="tema__datos" aria-label="Datos del tema">
+              <li>2 min</li>
+              <li>Nivel básico</li>
+            </ul>
+            <p>Una tarea es la unidad básica de TaskHub. Escribe un título claro, elige la fecha límite y guárdala: aparecerá en tu panel principal.</p>
+            <details>
+              <summary>Paso a paso</summary>
+              <ol>
+                <li>Entra al Panel Principal con tu usuario.</li>
+                <li>Pulsa «Nueva tarea» y escribe el título.</li>
+                <li>Elige la fecha límite y pulsa «Guardar».</li>
+              </ol>
+            </details>
+            <a class="tema__volver" href="#temario">Volver al temario</a>
+          </article>
+
+          <article class="tema" id="tema-categorias">
+            <h3>2. Usar categorías</h3>
+            <figure>
+              <img src="img/categorias.svg" alt="Tres columnas de colores, cada una con dos tareas" width="640" height="400" loading="lazy">
+              <figcaption>Cada categoría agrupa tareas del mismo tipo.</figcaption>
+            </figure>
+            <ul class="tema__datos" aria-label="Datos del tema">
+              <li>3 min</li>
+              <li>Nivel básico</li>
+            </ul>
+            <p>Las categorías te dejan separar el estudio, el trabajo y lo personal. Cada tarea pertenece a una sola categoría y solo tú ves las tuyas.</p>
+            <details>
+              <summary>Paso a paso</summary>
+              <ol>
+                <li>Abre la sección «Categorías».</li>
+                <li>Crea una categoría con un nombre y un color.</li>
+                <li>Al crear una tarea, elige la categoría en la lista.</li>
+              </ol>
+            </details>
+            <a class="tema__volver" href="#temario">Volver al temario</a>
+          </article>
+
+          <article class="tema" id="tema-notas">
+            <h3>3. Agregar notas</h3>
+            <figure>
+              <img src="img/notas.svg" alt="Una tarea con una nota amarilla pegada debajo" width="640" height="400" loading="lazy">
+              <figcaption>Las notas guardan los detalles de una tarea.</figcaption>
+            </figure>
+            <ul class="tema__datos" aria-label="Datos del tema">
+              <li>2 min</li>
+              <li>Nivel básico</li>
+            </ul>
+            <p>Si una tarea necesita más contexto, como un enlace, un número o una instrucción, escríbelo en una nota. La nota queda ligada a la tarea.</p>
+            <details>
+              <summary>Paso a paso</summary>
+              <ol>
+                <li>Abre el detalle de la tarea.</li>
+                <li>Pulsa «Agregar nota» y escribe el texto.</li>
+                <li>Guarda: la nota se muestra siempre dentro de esa tarea.</li>
+              </ol>
+            </details>
+            <a class="tema__volver" href="#temario">Volver al temario</a>
+          </article>
+
+          <article class="tema" id="tema-notificaciones">
+            <h3>4. Activar notificaciones</h3>
+            <figure>
+              <img src="img/notificaciones.svg" alt="Una campana azul con un círculo negro que muestra el número 1" width="640" height="400" loading="lazy">
+              <figcaption>La campana avisa cuando una tarea está por vencer.</figcaption>
+            </figure>
+            <ul class="tema__datos" aria-label="Datos del tema">
+              <li>2 min</li>
+              <li>Nivel intermedio</li>
+            </ul>
+            <p>TaskHub te avisa antes de que se cumpla la fecha límite. Así no dependes de recordar cada pendiente.</p>
+            <details>
+              <summary>Paso a paso</summary>
+              <ol>
+                <li>Abre la sección «Notificaciones».</li>
+                <li>Activa los avisos de tareas por vencer.</li>
+                <li>Revisa la campana: el número indica los avisos nuevos.</li>
+              </ol>
+            </details>
+            <a class="tema__volver" href="#temario">Volver al temario</a>
+          </article>
+
+          <article class="tema" id="tema-perfil">
+            <h3>5. Configurar tu perfil</h3>
+            <figure>
+              <img src="img/perfil.svg" alt="Tarjeta con un avatar circular y tres líneas de datos de la cuenta" width="640" height="400" loading="lazy">
+              <figcaption>Desde el perfil administras los datos de tu cuenta.</figcaption>
+            </figure>
+            <ul class="tema__datos" aria-label="Datos del tema">
+              <li>3 min</li>
+              <li>Nivel básico</li>
+            </ul>
+            <p>En el perfil actualizas tu nombre y tu correo, y puedes cerrar sesión de forma segura cuando termines.</p>
+            <details>
+              <summary>Paso a paso</summary>
+              <ol>
+                <li>Abre «Perfil de usuario» en el menú.</li>
+                <li>Edita tus datos y guarda los cambios.</li>
+                <li>Cierra sesión si usas un equipo compartido.</li>
+              </ol>
+            </details>
+            <a class="tema__volver" href="#temario">Volver al temario</a>
+          </article>
+
+        </div>
+      </section>
+
+      <aside class="lateral" aria-labelledby="titulo-consejo">
+        <h2 id="titulo-consejo">Consejo para empezar</h2>
+        <p>Crea primero tus categorías y luego tus tareas. Así cada pendiente nace en su lugar y el panel se mantiene ordenado.</p>
+        <h3>Glosario</h3>
+        <dl>
+          <dt>Tarea</dt><dd>Algo que debes hacer, con fecha límite.</dd>
+          <dt>Categoría</dt><dd>Grupo al que pertenece una tarea.</dd>
+          <dt>Nota</dt><dd>Texto de apoyo dentro de una tarea.</dd>
+        </dl>
+      </aside>
+    </div>
+
+    <section class="seccion contenedor" id="comparativa" aria-labelledby="titulo-comparativa">
+      <h2 id="titulo-comparativa">Comparativa de secciones</h2>
+      <div class="tabla-contenedor" tabindex="0" role="region" aria-labelledby="titulo-comparativa">
+        <table>
+          <caption>Qué guarda y qué permite cada sección de TaskHub</caption>
+          <thead>
+            <tr>
+              <th scope="col">Sección</th>
+              <th scope="col">Qué guarda</th>
+              <th scope="col">Ejemplo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Panel principal</th><td>Tus tareas pendientes</td><td>Entregar la evidencia</td></tr>
+            <tr><th scope="row">Categorías</th><td>Grupos de tareas</td><td>Estudio, trabajo</td></tr>
+            <tr><th scope="row">Notas</th><td>Detalles de una tarea</td><td>Enlace del material</td></tr>
+            <tr><th scope="row">Notificaciones</th><td>Avisos de vencimiento</td><td>Vence mañana</td></tr>
+            <tr><th scope="row">Perfil de usuario</th><td>Datos de tu cuenta</td><td>Nombre y correo</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="seccion contenedor" id="boletin" aria-labelledby="titulo-boletin">
+      <h2 id="titulo-boletin">Recibe novedades de TaskHub</h2>
+      <form class="formulario" novalidate>
+        <div class="campo">
+          <label for="correo">Correo electrónico</label>
+          <input id="correo" name="correo" type="email" autocomplete="email" required aria-describedby="correo-error">
+          <p class="campo__error" id="correo-error"></p>
+        </div>
+        <div class="campo">
+          <label for="seccion">Sección que más te interesa</label>
+          <select id="seccion" name="seccion">
+            <option value="">Todas las secciones</option>
+            <option value="tareas">Tareas</option>
+            <option value="categorías">Categorías</option>
+            <option value="notas">Notas</option>
+            <option value="notificaciones">Notificaciones</option>
+            <option value="perfil">Perfil</option>
+          </select>
+        </div>
+        <button class="boton boton--primario" type="submit">Suscribirme</button>
+        <p class="formulario__estado" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie__grid">
+      <div>
+        <p><strong>TaskHub</strong></p>
+        <p>Gestor de tareas personal.</p>
+      </div>
+      <div>
+        <p><strong>Proyecto</strong></p>
+        <p>Tecnología en Análisis y Desarrollo de Software, SENA. Ficha 3389011.</p>
+      </div>
+      <div>
+        <p><strong>Evidencia</strong></p>
+        <p>GA6-220501096-AA4-EV01</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
